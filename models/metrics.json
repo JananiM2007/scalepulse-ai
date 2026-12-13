@@ -1,0 +1,38 @@
+{
+  "best_model": "Logistic Regression",
+  "dataset_rows": 3000,
+  "train_rows": 2400,
+  "test_rows": 600,
+  "conversion_rate_pct": 67.5,
+  "accuracy": 85.67,
+  "precision": 93.7,
+  "recall": 84.44,
+  "f1_score": 88.83,
+  "roc_auc": 0.9334,
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 85.67,
+      "precision": 93.7,
+      "recall": 84.44,
+      "f1_score": 88.83,
+      "roc_auc": 0.9334
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 84.33,
+      "precision": 88.97,
+      "recall": 87.65,
+      "f1_score": 88.31,
+      "roc_auc": 0.9003
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 86.67,
+      "precision": 89.35,
+      "recall": 91.11,
+      "f1_score": 90.22,
+      "roc_auc": 0.9198
+    }
+  ]
+}

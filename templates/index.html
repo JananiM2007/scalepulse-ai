@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScalePulse AI — Business Growth & Marketing Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .glass-card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); }
+    .nav-active {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.55);
+    }
+    .kpi-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.14); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl border border-slate-700"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-72 bg-slate-950 text-slate-100 flex flex-col justify-between p-5 shrink-0 border-r border-slate-800">
+      <div>
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 mb-8 px-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 p-0.5 shadow-lg shadow-indigo-500/30">
+            <div class="w-full h-full rounded-[14px] bg-slate-950/90 flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 18L9.5 12.5L13.5 16L22 7.5" stroke="url(#sp_grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16.5 7.5H22V13" stroke="url(#sp_grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="9.5" cy="12.5" r="2" fill="#38bdf8"/>
+                <circle cx="13.5" cy="16" r="2" fill="#a78bfa"/>
+                <defs>
+                  <linearGradient id="sp_grad" x1="4" y1="18" x2="22" y2="7.5" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38bdf8"/>
+                    <stop offset="0.55" stop-color="#818cf8"/>
+                    <stop offset="1" stop-color="#c084fc"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-indigo-100 to-cyan-200 bg-clip-text text-transparent">ScalePulse AI</h1>
+            <p class="text-[11px] font-medium text-slate-400 tracking-wide">Growth & Marketing Engine</p>
+          </div>
+        </div>
+
+        <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Command Center</p>
+        <nav class="space-y-1.5 text-sm">
+          <button onclick="showTab('dashboard', this)" class="nav-btn nav-active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+            Analytics Dashboard
+          </button>
+          <button onclick="showTab('leads', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            Leads & AI Scoring
+          </button>
+          <button onclick="showTab('followup', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Follow-up Assistant
+          </button>
+          <button onclick="showTab('content', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            AI Content Studio
+          </button>
+          <button onclick="showTab('social', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Social Media Planner
+          </button>
+          <button onclick="showTab('campaigns', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white font-medium transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Campaign & ROI Lab
+          </button>
+        </nav>
+      </div>
+
+      <!-- Engine Status Card -->
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">AI Core Status</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300">LIVE</span>
+        </div>
+        <div id="api-status" class="flex items-center gap-2 text-slate-200 font-medium">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Checking AI Engine...
+        </div>
+        <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400 flex justify-between">
+          <span>Lead Scorer</span>
+          <span class="text-emerald-400 font-semibold">RandomForest v1</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-slate-200 px-8 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="page-title" class="text-lg font-bold text-slate-900">Business Analytics Dashboard</h2>
+          <p id="page-subtitle" class="text-xs text-slate-500">Real-time ML lead scoring, pipeline velocity & marketing execution</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="showTab('leads', document.querySelectorAll('.nav-btn')[1])" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 shadow-sm shadow-indigo-500/30 transition">+ Add New Lead</button>
+          <button onclick="loadDashboard()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">↻ Sync</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-8 space-y-6 overflow-y-auto">
+        <!-- 1. ANALYTICS DASHBOARD -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+          <!-- Hero Gradient Banner -->
+          <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-violet-950 text-white p-6 shadow-lg flex flex-wrap items-center justify-between gap-4 border border-indigo-500/20">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 mb-2">
+                ⚡ AI-Powered Growth Automation
+              </span>
+              <h3 class="text-2xl font-extrabold tracking-tight">Welcome to ScalePulse AI</h3>
+              <p class="text-sm text-indigo-200/85 mt-1 max-w-2xl">Prioritise high-intent prospects with Random Forest ML scoring, automate personalised outreach, and launch data-backed campaigns from one unified workspace.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="showTab('campaigns', document.querySelectorAll('.nav-btn')[5])" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-xs font-bold hover:bg-indigo-50 transition shadow">Launch Campaign →</button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="kpi-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Leads</p>
+                  <p id="kpi-leads" class="text-3xl font-extrabold mt-1.5 text-slate-900">--</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">👥</div>
+              </div>
+              <p class="text-xs text-emerald-600 font-medium mt-3">● Scored by Random Forest ML</p>
+            </div>
+
+            <div class="kpi-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avg AI Score</p>
+                  <p id="kpi-score" class="text-3xl font-extrabold mt-1.5 text-indigo-600">--</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold">🎯</div>
+              </div>
+              <p class="text-xs text-slate-500 mt-3">Conversion propensity (0–100)</p>
+            </div>
+
+            <div class="kpi-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Active Pipeline</p>
+                  <p id="kpi-pipeline" class="text-3xl font-extrabold mt-1.5 text-slate-900">--</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">₹</div>
+              </div>
+              <p class="text-xs text-slate-500 mt-3">Estimated deal value across leads</p>
+            </div>
+
+            <div class="kpi-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Conversion Rate</p>
+                  <p id="kpi-conv" class="text-3xl font-extrabold mt-1.5 text-emerald-600">--</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">📈</div>
+              </div>
+              <p id="kpi-activity" class="text-xs text-slate-500 mt-3">--</p>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-sm text-slate-900">AI Lead Tiers</h3>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium">Hot / Warm / Cold</span>
+              </div>
+              <canvas id="tierChart" height="215"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-sm text-slate-900">Sales Pipeline Funnel</h3>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium">By Stage</span>
+              </div>
+              <canvas id="stageChart" height="215"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-sm text-slate-900">Acquisition Channels</h3>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium">Lead Source</span>
+              </div>
+              <canvas id="sourceChart" height="215"></canvas>
+            </div>
+          </div>
+
+          <!-- ML Model Performance Strip -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Trained ML Lead Scoring Model — Evaluation Metrics</h3>
+                <p class="text-xs text-slate-500">Scikit-learn Random Forest Classifier evaluated on stratified 20% hold-out test split (300 leads)</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">models/lead_scorer.pkl Active</span>
+            </div>
+            <div id="ml-metrics" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- 2. LEADS & AI SCORING -->
+        <section id="tab-leads" class="tab-section hidden space-y-6">
+          <!-- Bulk CSV Import Bar -->
+          <div class="bg-gradient-to-r from-indigo-50 via-violet-50 to-sky-50 border border-indigo-200/80 p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-sm">
+            <div>
+              <h3 class="font-bold text-indigo-950">Bulk CSV Lead Import & Batch ML Scoring</h3>
+              <p class="text-xs text-indigo-700/90 mt-0.5">Upload a CSV file of leads to compute conversion scores, tiers, and top drivers in one click.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="/api/leads/sample-csv" class="px-3.5 py-2 bg-white border border-indigo-200 text-indigo-700 rounded-xl text-xs font-semibold hover:bg-indigo-100 transition shadow-sm">⬇ Sample CSV</a>
+              <input id="csv-file" type="file" accept=".csv" class="text-xs bg-white border border-indigo-200 rounded-xl p-1.5" />
+              <button type="button" onclick="uploadCSV()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 shadow-sm transition">Upload & Score Batch</button>
+            </div>
+            <p id="csv-status" class="w-full text-xs font-semibold text-emerald-700 hidden"></p>
+          </div>
+
+          <!-- Add Single Lead Form -->
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+            <h3 class="font-bold text-sm text-slate-900 mb-3">Add & Score Individual Lead</h3>
+            <form id="lead-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+              <input name="name" required placeholder="Full Name" class="border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input name="email" type="email" required placeholder="Work Email" class="border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input name="company" required placeholder="Company Name" class="border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <select name="source" class="border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                <option>Website</option><option>LinkedIn</option><option>Referral</option>
+                <option>Google Ads</option><option>Instagram</option><option>Cold Email</option>
+              </select>
+              <select name="industry" class="border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                <option>SaaS</option><option>E-Commerce</option><option>FinTech</option>
+                <option>EdTech</option><option>Healthcare</option><option>Retail</option>
+              </select>
+              <select name="company_size" class="border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                <option>1-10</option><option>11-50</option><option>51-200</option><option>200+</option>
+              </select>
+              <input name="website_visits" type="number" value="8" min="0" placeholder="Website Visits" title="Website Visits" class="border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              <input name="time_on_site_min" type="number" step="0.5" value="10" min="0" placeholder="Time on Site (min)" title="Time on Site (min)" class="border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              <input name="emails_opened" type="number" value="4" min="0" placeholder="Emails Opened" title="Emails Opened" class="border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              <select name="demo_requested" class="border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                <option value="1">Demo Requested: Yes</option>
+                <option value="0">Demo Requested: No</option>
+              </select>
+              <input name="budget_inr_k" type="number" value="250" min="10" placeholder="Budget (₹k)" title="Budget in ₹ Thousands" class="border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              <button type="submit" class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold rounded-xl px-4 py-2.5 hover:opacity-95 shadow-sm transition">+ Add & Score Lead</button>
+            </form>
+          </div>
+
+          <!-- Scored Leads Table -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] font-bold tracking-wider border-b border-slate-200">
+                <tr>
+                  <th class="p-4">Lead & Company</th>
+                  <th class="p-4">Channel / Segment</th>
+                  <th class="p-4">Budget</th>
+                  <th class="p-4">AI Score & Tier</th>
+                  <th class="p-4">Top Score Drivers</th>
+                  <th class="p-4">Pipeline Stage</th>
+                  <th class="p-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. AUTOMATED FOLLOW-UP ASSISTANT -->
+        <section id="tab-followup" class="tab-section hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="followup-form" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4 text-sm">
+              <h3 class="font-bold text-slate-900">Configure Personalised Outreach</h3>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Lead (Ranked by AI Score)</label>
+                <select id="followup-lead" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Outreach Channel</label>
+                <select id="followup-channel" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                  <option>Email</option>
+                  <option>WhatsApp</option>
+                  <option>LinkedIn DM</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Follow-up Objective</label>
+                <input id="followup-goal" value="Schedule a 15-minute product demo and share tailored pricing" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              </div>
+              <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-3 rounded-xl font-semibold hover:opacity-95 shadow-sm transition">✨ Generate AI Follow-up</button>
+            </form>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="font-bold text-sm text-slate-900">AI-Drafted Message</h3>
+                <span id="followup-engine" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Ready</span>
+              </div>
+              <textarea id="followup-output" rows="11" class="w-full border border-slate-200 rounded-xl p-4 text-sm bg-slate-50/70 flex-1 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Select a lead and click Generate..."></textarea>
+              <button onclick="copyText('followup-output')" class="mt-3 self-end px-4 py-2 text-xs font-semibold bg-slate-900 text-white rounded-xl hover:bg-slate-800 transition">Copy Draft</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. AI CONTENT STUDIO -->
+        <section id="tab-content" class="tab-section hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="content-form" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4 text-sm">
+              <h3 class="font-bold text-slate-900">Content Brief</h3>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Content Format</label>
+                <select id="content-type" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                  <option>SEO Blog Outline</option>
+                  <option>Google & Meta Ad Copy</option>
+                  <option>Email Newsletter</option>
+                  <option>Product Description</option>
+                  <option>LinkedIn Thought Leadership Post</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Topic / Product</label>
+                <input id="content-topic" value="AI-Powered CRM & Marketing Automation for Indian Startups" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Audience</label>
+                <input id="content-audience" value="Startup founders, SaaS growth teams, and SMB marketing managers" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Brand Tone</label>
+                <select id="content-tone" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                  <option>Professional & Persuasive</option>
+                  <option>Bold & Conversational</option>
+                  <option>Educational & Data-Driven</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-3 rounded-xl font-semibold hover:opacity-95 shadow-sm transition">✨ Generate Marketing Content</button>
+            </form>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="font-bold text-sm text-slate-900">Generated Copy</h3>
+                <span id="content-engine" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Ready</span>
+              </div>
+              <textarea id="content-output" rows="13" class="w-full border border-slate-200 rounded-xl p-4 text-sm bg-slate-50/70 flex-1 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Your AI-generated marketing content will appear here..."></textarea>
+              <button onclick="copyText('content-output')" class="mt-3 self-end px-4 py-2 text-xs font-semibold bg-slate-900 text-white rounded-xl hover:bg-slate-800 transition">Copy Content</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SOCIAL MEDIA CONTENT PLANNER -->
+        <section id="tab-social" class="tab-section hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+            <h3 class="font-bold text-sm text-slate-900 mb-3">Schedule Multi-Channel Post</h3>
+            <form id="post-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+              <select id="post-platform" class="border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+                <option>LinkedIn</option><option>Instagram</option><option>X (Twitter)</option>
+              </select>
+              <input id="post-date" type="date" value="2026-12-20" class="border border-slate-200 rounded-xl px-3.5 py-2.5" required />
+              <input id="post-time" type="time" value="10:30" class="border border-slate-200 rounded-xl px-3.5 py-2.5" required />
+              <button type="button" onclick="suggestCaption()" class="bg-amber-500 text-white font-semibold rounded-xl px-3.5 py-2.5 hover:bg-amber-600 transition shadow-sm">✨ AI Suggest Caption</button>
+              <input id="post-caption" placeholder="Write caption (or enter a topic and click AI Suggest)" class="md:col-span-3 border border-slate-200 rounded-xl px-3.5 py-2.5" required />
+              <button type="submit" class="bg-indigo-600 text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-indigo-700 transition shadow-sm">+ Schedule Post</button>
+            </form>
+          </div>
+
+          <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 6. CAMPAIGN GENERATOR & ROI SIMULATOR -->
+        <section id="tab-campaigns" class="tab-section hidden space-y-6">
+          <!-- Interactive ROI & ROAS Simulator -->
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-5">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <h3 class="font-bold text-slate-900">Interactive Campaign ROI & ROAS Simulator</h3>
+                <p class="text-xs text-slate-500">Tune spend and funnel metrics to project leads, customer acquisition cost (CAC), and return on ad spend.</p>
+              </div>
+              <button type="button" onclick="syncBudgetToCampaign()" class="px-3.5 py-2 text-xs bg-indigo-50 text-indigo-700 font-semibold rounded-xl border border-indigo-200 hover:bg-indigo-100 transition">Apply Budget to Generator ↓</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <label class="flex justify-between font-semibold text-slate-700"><span>Ad Spend</span><span id="val-spend" class="text-indigo-600 font-bold">₹75,000</span></label>
+                <input id="sim-spend" type="range" min="10000" max="500000" step="5000" value="75000" oninput="updateROI()" class="w-full mt-2 accent-indigo-600" />
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <label class="flex justify-between font-semibold text-slate-700"><span>Avg CPC</span><span id="val-cpc" class="text-indigo-600 font-bold">₹25</span></label>
+                <input id="sim-cpc" type="range" min="5" max="150" step="5" value="25" oninput="updateROI()" class="w-full mt-2 accent-indigo-600" />
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <label class="flex justify-between font-semibold text-slate-700"><span>Lead Conv %</span><span id="val-leadrate" class="text-indigo-600 font-bold">6%</span></label>
+                <input id="sim-leadrate" type="range" min="1" max="20" step="0.5" value="6" oninput="updateROI()" class="w-full mt-2 accent-indigo-600" />
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <label class="flex justify-between font-semibold text-slate-700"><span>Close Rate %</span><span id="val-closerate" class="text-indigo-600 font-bold">15%</span></label>
+                <input id="sim-closerate" type="range" min="2" max="40" step="1" value="15" oninput="updateROI()" class="w-full mt-2 accent-indigo-600" />
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <label class="flex justify-between font-semibold text-slate-700"><span>Avg Deal Value</span><span id="val-deal" class="text-indigo-600 font-bold">₹35,000</span></label>
+                <input id="sim-deal" type="range" min="5000" max="200000" step="5000" value="35000" oninput="updateROI()" class="w-full mt-2 accent-indigo-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-3 text-center">
+              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-500 font-medium">Est. Clicks</div><div id="out-clicks" class="text-lg font-extrabold text-slate-900 mt-0.5">--</div></div>
+              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-500 font-medium">Est. Leads</div><div id="out-leads" class="text-lg font-extrabold text-indigo-600 mt-0.5">--</div></div>
+              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-500 font-medium">Est. Customers</div><div id="out-cust" class="text-lg font-extrabold text-slate-900 mt-0.5">--</div></div>
+              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70"><div class="text-[11px] text-slate-500 font-medium">Est. CAC</div><div id="out-cac" class="text-lg font-extrabold text-amber-600 mt-0.5">--</div></div>
+              <div class="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200"><div class="text-[11px] text-emerald-700 font-medium">Projected Revenue</div><div id="out-rev" class="text-lg font-extrabold text-emerald-700 mt-0.5">--</div></div>
+              <div class="p-3.5 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-xl text-white shadow"><div class="text-[11px] text-indigo-100 font-medium">ROAS / ROI</div><div id="out-roas" class="text-lg font-extrabold mt-0.5">--</div></div>
+            </div>
+          </div>
+
+          <!-- AI Campaign Blueprint Generator -->
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+            <h3 class="font-bold text-sm text-slate-900 mb-3">AI Marketing Campaign Blueprint Generator</h3>
+            <form id="campaign-form" class="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm">
+              <input id="camp-name" required placeholder="Campaign Name" value="Q1 SaaS Growth Sprint" class="border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              <input id="camp-goal" required placeholder="Primary Goal" value="Generate 150 qualified B2B demos" class="md:col-span-2 border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              <input id="camp-budget" type="number" required value="75000" min="5000" placeholder="Budget (₹)" class="border border-slate-200 rounded-xl px-3.5 py-2.5" />
+              <div class="flex gap-2">
+                <input id="camp-days" type="number" required value="14" min="3" class="w-20 border border-slate-200 rounded-xl px-2.5 py-2.5" title="Duration (days)" />
+                <button type="submit" class="flex-1 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold rounded-xl px-3 py-2.5 hover:opacity-95 transition shadow-sm">Generate</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="campaigns-list" class="space-y-4"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let charts = {};
+
+    const tabMeta = {
+      dashboard: ['Business Analytics Dashboard', 'Real-time ML lead scoring, pipeline velocity & marketing execution'],
+      leads: ['Intelligent Lead Management & AI Scoring', 'Score individual or bulk CSV leads with Random Forest conversion probabilities'],
+      followup: ['Automated Follow-up Assistant', 'Context-aware Email, WhatsApp & LinkedIn outreach powered by Gemini AI'],
+      content: ['AI Content Marketing Studio', 'Generate SEO blogs, ad copy, newsletters, and thought leadership in seconds'],
+      social: ['Social Media Content Planner', 'Schedule multi-channel campaigns with AI-suggested captions and hashtags'],
+      campaigns: ['Campaign Generator & ROI Lab', 'Simulate ROAS/CAC and generate complete multi-channel campaign blueprints'],
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('nav-active', 'font-semibold');
+        b.classList.add('text-slate-300', 'font-medium');
+      });
+      if (btn) {
+        btn.classList.add('nav-active', 'font-semibold');
+        btn.classList.remove('text-slate-300', 'font-medium');
+      }
+      document.getElementById('page-title').textContent = tabMeta[name][0];
+      document.getElementById('page-subtitle').textContent = tabMeta[name][1];
+
+      if (name === 'dashboard') loadDashboard();
+      if (name === 'leads' || name === 'followup') loadLeads();
+      if (name === 'social') loadPosts();
+      if (name === 'campaigns') loadCampaigns();
+    }
+
+    function copyText(id) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) return;
+      navigator.clipboard.writeText(el.value);
+      showToast('Copied to clipboard!');
+    }
+
+    async function loadDashboard() {
+      const res = await fetch('/api/analytics');
+      const data = await res.json();
+      const k = data.kpis;
+
+      document.getElementById('kpi-leads').textContent = k.total_leads;
+      document.getElementById('kpi-score').textContent = k.avg_score + '/100';
+      document.getElementById('kpi-pipeline').textContent = '₹' + (k.pipeline_value_inr / 100000).toFixed(1) + 'L';
+      document.getElementById('kpi-conv').textContent = k.conversion_rate_pct + '%';
+      document.getElementById('kpi-activity').textContent = `${k.posts_scheduled} scheduled posts · ${k.campaigns_count} campaigns`;
+
+      const statusEl = document.getElementById('api-status');
+      statusEl.innerHTML = data.gemini_connected
+        ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Gemini 2.5 Connected'
+        : '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Offline Smart Engine';
+
+      const m = data.model_metrics || {};
+      const metricItems = [
+        ['Dataset Size', m.dataset_rows || 1500, 100],
+        ['Accuracy', (m.accuracy || 0) + '%', m.accuracy || 0],
+        ['Precision', (m.precision || 0) + '%', m.precision || 0],
+        ['Recall', (m.recall || 0) + '%', m.recall || 0],
+        ['F1 Score', (m.f1_score || 0) + '%', m.f1_score || 0],
+        ['ROC-AUC', m.roc_auc || 0, Math.round((m.roc_auc || 0) * 100)],
+      ];
+      document.getElementById('ml-metrics').innerHTML = metricItems.map(([label, val, pct]) => `
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70">
+          <div class="text-[11px] font-semibold text-slate-500">${label}</div>
+          <div class="text-xl font-extrabold text-indigo-600 mt-1">${val}</div>
+          <div class="w-full h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" style="width:${Math.min(100, pct)}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      renderChart('tierChart', 'doughnut', Object.keys(data.tiers), Object.values(data.tiers), ['#ef4444', '#f59e0b', '#3b82f6']);
+      renderChart('stageChart', 'bar', Object.keys(data.stages), Object.values(data.stages), ['#6366f1', '#8b5cf6', '#0ea5e9', '#10b981']);
+      renderChart('sourceChart', 'bar', Object.keys(data.sources), Object.values(data.sources), ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#64748b']);
+    }
+
+    function renderChart(id, type, labels, values, colors) {
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(document.getElementById(id), {
+        type,
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderRadius: type === 'bar' ? 8 : 0, borderWidth: 0 }] },
+        options: {
+          cutout: type === 'doughnut' ? '66%' : undefined,
+          plugins: { legend: { display: type === 'doughnut', position: 'bottom', labels: { usePointStyle: true, padding: 16 } } },
+          scales: type === 'bar' ? { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } : {}
+        }
+      });
+    }
+
+    async function loadLeads() {
+      const res = await fetch('/api/leads');
+      const leads = await res.json();
+
+      document.getElementById('leads-table').innerHTML = leads.map(l => {
+        const badge = l.tier === 'Hot' ? 'bg-rose-100 text-rose-700' : (l.tier === 'Warm' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700');
+        const barColor = l.tier === 'Hot' ? 'bg-rose-500' : (l.tier === 'Warm' ? 'bg-amber-500' : 'bg-sky-500');
+        const initials = l.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="p-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0">${initials}</div>
+                <div>
+                  <div class="font-bold text-slate-900">${l.name}</div>
+                  <div class="text-xs text-slate-500">${l.company} · ${l.email}</div>
+                </div>
+              </div>
+            </td>
+            <td class="p-4">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700">${l.source}</span>
+              <div class="text-xs text-slate-500 mt-1">${l.industry} (${l.company_size})</div>
+            </td>
+            <td class="p-4 font-bold text-slate-800">₹${l.budget_inr_k}k</td>
+            <td class="p-4">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badge}">${l.ai_score}/100 · ${l.tier}</span>
+              </div>
+              <div class="w-28 h-1.5 bg-slate-200 rounded-full mt-1.5 overflow-hidden">
+                <div class="h-full ${barColor} rounded-full" style="width:${l.ai_score}%"></div>
+              </div>
+            </td>
+            <td class="p-4 text-xs text-slate-600 max-w-xs">${l.score_reasons.join(', ')}</td>
+            <td class="p-4">
+              <select onchange="updateStage(${l.id}, this.value)" class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium bg-white">
+                ${['New','Contacted','Qualified','Converted'].map(s => `<option ${l.stage===s?'selected':''}>${s}</option>`).join('')}
+              </select>
+            </td>
+            <td class="p-4 text-right"><button onclick="deleteLead(${l.id})" class="text-xs font-semibold text-rose-600 hover:underline">Delete</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('followup-lead').innerHTML = leads.map(l =>
+        `<option value="${l.id}">${l.name} (${l.company}) — Score: ${l.ai_score} [${l.tier}]</option>`
+      ).join('');
+    }
+
+    document.getElementById('lead-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target).entries());
+      const res = await fetch('/api/leads', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+      const data = await res.json();
+      e.target.reset();
+      showToast(`Lead scored: ${data.ai_score}/100 (${data.tier})`);
+      loadLeads();
+    });
+
+    async function updateStage(id, stage) {
+      await fetch(`/api/leads/${id}`, { method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ stage }) });
+      showToast(`Stage updated to ${stage}`);
+    }
+
+    async function deleteLead(id) {
+      await fetch(`/api/leads/${id}`, { method: 'DELETE' });
+      showToast('Lead removed');
+      loadLeads();
+    }
+
+    async function uploadCSV() {
+      const fileInput = document.getElementById('csv-file');
+      const status = document.getElementById('csv-status');
+      if (!fileInput.files.length) {
+        showToast('Choose a CSV file first (or download Sample CSV).');
+        return;
+      }
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      status.classList.remove('hidden');
+      status.textContent = 'Running Random Forest batch inference...';
+
+      const res = await fetch('/api/leads/bulk', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (res.ok) {
+        status.textContent = `✓ Imported & ML-scored ${data.inserted} leads (${data.Hot} Hot, ${data.Warm} Warm, ${data.Cold} Cold)`;
+        fileInput.value = '';
+        showToast(`Scored ${data.inserted} leads in batch!`);
+        loadLeads();
+      } else {
+        status.textContent = 'Error: ' + (data.error || 'Upload failed');
+      }
+    }
+
+    document.getElementById('followup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('followup-output').value = 'Generating personalised follow-up...';
+      const res = await fetch('/api/followup', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          lead_id: document.getElementById('followup-lead').value,
+          channel: document.getElementById('followup-channel').value,
+          goal: document.getElementById('followup-goal').value,
+        })
+      });
+      const data = await res.json();
+      document.getElementById('followup-output').value = data.message;
+      document.getElementById('followup-engine').textContent = data.engine;
+      showToast('Follow-up draft ready!');
+    });
+
+    document.getElementById('content-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('content-output').value = 'Generating marketing content...';
+      const res = await fetch('/api/content', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          content_type: document.getElementById('content-type').value,
+          topic: document.getElementById('content-topic').value,
+          audience: document.getElementById('content-audience').value,
+          tone: document.getElementById('content-tone').value,
+        })
+      });
+      const data = await res.json();
+      document.getElementById('content-output').value = data.output;
+      document.getElementById('content-engine').textContent = data.engine;
+      showToast('Marketing copy generated!');
+    });
+
+    async function loadPosts() {
+      const res = await fetch('/api/posts');
+      const posts = await res.json();
+      const platStyle = {
+        'LinkedIn': 'bg-blue-50 text-blue-700 border-blue-200',
+        'Instagram': 'bg-pink-50 text-pink-700 border-pink-200',
+        'X (Twitter)': 'bg-slate-100 text-slate-800 border-slate-300',
+      };
+      document.getElementById('posts-grid').innerHTML = posts.map(p => `
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${platStyle[p.platform] || 'bg-indigo-50 text-indigo-700'}">${p.platform}</span>
+              <span class="text-xs font-semibold ${p.status==='Published'?'text-emerald-600':'text-amber-600'}">${p.status} · ${p.scheduled_date} ${p.scheduled_time}</span>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${p.caption}</p>
+            <p class="text-xs font-medium text-indigo-600 mt-2">${p.hashtags || ''}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex gap-4 text-xs font-semibold">
+            ${p.status !== 'Published' ? `<button onclick="markPublished(${p.id})" class="text-emerald-600 hover:underline">✓ Mark Published</button>` : ''}
+            <button onclick="deletePost(${p.id})" class="text-rose-500 hover:underline">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function suggestCaption() {
+      const topic = document.getElementById('post-caption').value || 'AI Marketing Automation for SMBs';
+      document.getElementById('post-caption').value = 'Generating AI caption...';
+      const res = await fetch('/api/posts/suggest', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ platform: document.getElementById('post-platform').value, topic })
+      });
+      const data = await res.json();
+      document.getElementById('post-caption').value = data.caption;
+      showToast('AI caption suggested!');
+    }
+
+    document.getElementById('post-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/posts', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          platform: document.getElementById('post-platform').value,
+          scheduled_date: document.getElementById('post-date').value,
+          scheduled_time: document.getElementById('post-time').value,
+          caption: document.getElementById('post-caption').value,
+        })
+      });
+      document.getElementById('post-caption').value = '';
+      showToast('Post scheduled!');
+      loadPosts();
+    });
+
+    async function markPublished(id) {
+      await fetch(`/api/posts/${id}`, { method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ status: 'Published' }) });
+      showToast('Marked as Published');
+      loadPosts();
+    }
+
+    async function deletePost(id) {
+      await fetch(`/api/posts/${id}`, { method: 'DELETE' });
+      showToast('Post deleted');
+      loadPosts();
+    }
+
+    function updateROI() {
+      const spend = Number(document.getElementById('sim-spend').value);
+      const cpc = Number(document.getElementById('sim-cpc').value);
+      const leadRate = Number(document.getElementById('sim-leadrate').value);
+      const closeRate = Number(document.getElementById('sim-closerate').value);
+      const deal = Number(document.getElementById('sim-deal').value);
+
+      document.getElementById('val-spend').textContent = '₹' + spend.toLocaleString('en-IN');
+      document.getElementById('val-cpc').textContent = '₹' + cpc;
+      document.getElementById('val-leadrate').textContent = leadRate + '%';
+      document.getElementById('val-closerate').textContent = closeRate + '%';
+      document.getElementById('val-deal').textContent = '₹' + deal.toLocaleString('en-IN');
+
+      const clicks = Math.round(spend / cpc);
+      const leads = Math.round(clicks * (leadRate / 100));
+      const customers = Math.round(leads * (closeRate / 100));
+      const cac = customers > 0 ? Math.round(spend / customers) : 0;
+      const revenue = customers * deal;
+      const roas = spend > 0 ? (revenue / spend).toFixed(2) : '0.00';
+      const roi = spend > 0 ? Math.round(((revenue - spend) / spend) * 100) : 0;
+
+      document.getElementById('out-clicks').textContent = clicks.toLocaleString('en-IN');
+      document.getElementById('out-leads').textContent = leads.toLocaleString('en-IN');
+      document.getElementById('out-cust').textContent = customers.toLocaleString('en-IN');
+      document.getElementById('out-cac').textContent = customers > 0 ? '₹' + cac.toLocaleString('en-IN') : 'N/A';
+      document.getElementById('out-rev').textContent = '₹' + revenue.toLocaleString('en-IN');
+      document.getElementById('out-roas').textContent = `${roas}x (${roi}%)`;
+    }
+
+    function syncBudgetToCampaign() {
+      document.getElementById('camp-budget').value = document.getElementById('sim-spend').value;
+      showToast('Budget synced to Campaign Generator!');
+    }
+
+    async function loadCampaigns() {
+      const res = await fetch('/api/campaigns');
+      const items = await res.json();
+      document.getElementById('campaigns-list').innerHTML = items.length ? items.map(c => `
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <h3 class="font-bold text-slate-900">${c.name} <span class="text-xs font-medium text-slate-500">· ₹${c.budget_inr.toLocaleString('en-IN')} · ${c.duration_days} days</span></h3>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">${c.engine}</span>
+          </div>
+          <pre class="whitespace-pre-wrap font-sans text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200/70 leading-relaxed">${c.plan_text}</pre>
+        </div>
+      `).join('') : '<p class="text-sm text-slate-500 text-center py-6">No campaigns generated yet. Tune the ROI Simulator above and click Generate!</p>';
+    }
+
+    document.getElementById('campaign-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Building...';
+      btn.disabled = true;
+      await fetch('/api/campaigns', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: document.getElementById('camp-name').value,
+          goal: document.getElementById('camp-goal').value,
+          budget_inr: document.getElementById('camp-budget').value,
+          duration_days: document.getElementById('camp-days').value,
+        })
+      });
+      btn.textContent = 'Generate';
+      btn.disabled = false;
+      showToast('Campaign blueprint created!');
+      loadCampaigns();
+    });
+
+    updateROI();
+    loadDashboard();
+  </script>
+</body>
+</html>
